@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://fvhritfmh4a6" path="res://Cenario/objeto_arremessavel.gd" id="1_dsc0m"]
 [ext_resource type="Texture2D" uid="uid://dsv63o3njqye8" path="res://icon.svg" id="1_isua7"]
+[ext_resource type="Texture2D" uid="uid://ckqn5mb8xgoxf" path="res://Sprites/obstaculo/destrocos.png" id="3_6mswq"]
 
 [node name="ObjetoArremessavel" type="Node2D" unique_id=987144062]
 script = ExtResource("1_dsc0m")
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=1154539686]
 modulate = Color(0, 0, 0, 0.39215687)
-scale = Vector2(0.5, 0.2)
+position = Vector2(-1.9073486e-06, 1.000001)
+scale = Vector2(0.51562494, 0.5)
 texture = ExtResource("1_isua7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2110930960]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_isua7")
+texture = ExtResource("3_6mswq")

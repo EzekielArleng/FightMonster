@@ -13,8 +13,8 @@ var personagem_p1: Personagem
 var personagem_p2: Personagem
 
 func _ready() -> void:
-	personagem_p1 = _criar_jogador(1, spawn_p1)
-	personagem_p2 = _criar_jogador(2, spawn_p2)
+	personagem_p1 = _criar_jogador(1, spawn_p2)
+	personagem_p2 = _criar_jogador(2, spawn_p1)
 	
 	hud.definir_personagens(personagem_p1, personagem_p2)
 

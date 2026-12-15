@@ -6,12 +6,12 @@ const PERSONAGENS: Array[Dictionary] = [
 	{
 		"nome": "Kaiju 1",
 		"cena": "res://Personagem/Kaiju_1/kaiju_1.tscn",
-		"imagem": "res://imagens_testes/73dc85a8a808a94b31a6b31185e7e8a3.jpg",
+		"imagem": "res://Sprites/Werejackson/idle/werejackson0000.png",
 	},
 	{
 		"nome": "Kaiju 2",
 		"cena": "res://Personagem/Kaiju2/kaiju_2.tscn",
-		"imagem": "res://imagens_testes/3d235fe6499874d286e02caa6d1e9976.jpg",
+		"imagem": "res://Sprites/metal_lad/metal_lad_card.png",
 	},
 ]
 

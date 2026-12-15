@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://die8ux4xqbh4g"]
 
 [ext_resource type="Script" uid="uid://dk6enqdps4mpn" path="res://Cenario/arena.gd" id="1_xw565"]
-[ext_resource type="Texture2D" uid="uid://biaemankyvu0b" path="res://Sprites/arena/FightMonster_cenario_relacao_de_tamanho.png" id="2_gicmj"]
-[ext_resource type="AudioStream" uid="uid://dr4gu33wrp0pj" path="res://Sons/Soudtrakc_cenario/soudtrack_teste.mp3" id="2_hsl7h"]
+[ext_resource type="Texture2D" uid="uid://cubf5g15uvu4" path="res://Sprites/arena/FightMonster_cenario_01.png" id="2_gicmj"]
 [ext_resource type="Texture2D" uid="uid://ci8gys2trrcu6" path="res://Sprites/Health_bar/Empty health bar.png" id="3_0unae"]
+[ext_resource type="AudioStream" uid="uid://cwabr1d1v6qf" path="res://Sons/Soudtrakc_cenario/Neon Knuckle Drive.mp3" id="3_gicmj"]
 [ext_resource type="Script" uid="uid://da14521d47dbi" path="res://Cenario/hud.gd" id="3_kaeiq"]
 [ext_resource type="Texture2D" uid="uid://cxxp2h8fu2oqv" path="res://Sprites/Health_bar/preenchimento_vida.png" id="4_aalfe"]
 [ext_resource type="Texture2D" uid="uid://nv6o5dxmlgml" path="res://Sprites/Health_bar/preenchimento_energia.png" id="5_kaeiq"]
@@ -49,7 +49,7 @@ position = Vector2(83, 564)
 shape = SubResource("SegmentShape2D_jblln")
 
 [node name="Soundtrack" type="AudioStreamPlayer" parent="." unique_id=150771570]
-stream = ExtResource("2_hsl7h")
+stream = ExtResource("3_gicmj")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1581687105]
 script = ExtResource("3_kaeiq")

@@ -30,17 +30,19 @@ func _ready() -> void:
 	posicao_original_sprite = $Pivo/AnimatedSprite2D.position
 	sprite_efeito.visible = false
 
+
 func atacar_neutro() -> void:
 	animacao.play("default")
 	
 	# Impede outras ações durante a preparação e o ataque
 	gerenciador_estado.mudar_estado(
-	GerenciadorEstado.Tipo.ATACANDO_NEUTRO)
+		GerenciadorEstado.Tipo.ATACANDO_NEUTRO
+	)
 
 	# Sinaliza qual ataque está sendo preparado
 	tipo_ataque = 0
 
-	# Garante que a hitbox esteja desativada durante o aviso
+	# Garante que a hitbox esteja desativada durante a preparação
 	colisao_atq_neutro.set_deferred("disabled", true)
 
 	# Mostra a área de aviso
@@ -54,33 +56,36 @@ func atacar_neutro() -> void:
 	# Encerra o aviso visual
 	efeito_atq_neutro.visible = false
 
-	# Ativa a hitbox após a preparação
-	colisao_atq_neutro.set_deferred("disabled", false)
+	# Garante que a hitbox continue desativada
+	colisao_atq_neutro.set_deferred("disabled", true)
 
-	# O que o ataque faz
+	# Recupera energia
 	recuperar_energia(5)
 	print("Ataque neutro iniciado")
-	
+
 	som_arranhao_tocado = false
 	
 	$Pivo/AnimatedSprite2D.position = posicao_original_sprite + Vector2(50, 0)
-	
-	$Pivo/AnimatedSprite2D.play("atk_neutro")
+
+	# Inicia a animação do ataque
+	sprite_personagem.play("atk_neutro")
 
 	# Aguarda a duração do ataque
-	await $Pivo/AnimatedSprite2D.animation_finished
+	await sprite_personagem.animation_finished
 
-	# Desativa a hitbox e esconde o indicador
+	# Desativa a hitbox ao finalizar
 	colisao_atq_neutro.set_deferred("disabled", true)
 	efeito_atq_neutro.visible = false
 
 	print("Ataque neutro finalizado")
 	
 	$Pivo/AnimatedSprite2D.position = posicao_original_sprite
-	$Pivo/AnimatedSprite2D.play("default")
+	sprite_personagem.play("default")
 	
 	gerenciador_estado.mudar_estado(
-	GerenciadorEstado.Tipo.LIVRE)
+		GerenciadorEstado.Tipo.LIVRE
+	)
+
 
 func executar_especial(indice: int) -> void:
 	match indice:
@@ -198,15 +203,17 @@ func ataque_especial_2() -> void:
 	GerenciadorEstado.Tipo.LIVRE)
 
 #Funcao do terceiro ataque do kaiju (Baixo)
-func ataque_especial_3() -> void:
-	# Mantém o personagem ocupado durante preparação e execução
-	gerenciador_estado.mudar_estado(
-	GerenciadorEstado.Tipo.ATACANDO_ESPECIAL)
 
-	# Sinaliza qual ataque está sendo utilizado
+func ataque_especial_3() -> void:
+	# Mantém o personagem ocupado durante o ataque
+	gerenciador_estado.mudar_estado(
+		GerenciadorEstado.Tipo.ATACANDO_ESPECIAL
+	)
+
+	# Identifica o ataque
 	tipo_ataque = 3
 
-	#usando energia
+	# Consome energia
 	usar_energia(energia_ataque_3)
 
 	# Garante que a hitbox esteja desativada durante a preparação
@@ -217,43 +224,43 @@ func ataque_especial_3() -> void:
 
 	print("Preparando ataque especial 3")
 
-	# Aguarda o tempo de reação do adversário
+	# Aguarda o tempo de reação
 	await get_tree().create_timer(tempo_preparacao_3).timeout
 
-	# Esconde o indicador antes de executar o golpe
+	# Esconde o indicador de perigo
 	efeito_atq_especial3.visible = false
-	
+
+	# Posiciona o personagem
 	$Pivo/AnimatedSprite2D.position = posicao_original_sprite + Vector2(0, -50)
-	# Reproduz a animação do ataque
+
+	# Inicia as animações
 	sprite_personagem.play("atk_especial_3")
 	sprite_efeito.play("efeito_atk_especial_3")
-	
-	# Ativa a hitbox
-	colisao_atq_especial3.set_deferred("disabled", false)
 
-	# Efeito do ataque
 	print("Kaiju1 executou ataque especial 3 (baixo)")
-	usar_energia(10)
-	print(energia)
-	
-	print("Posição original: ", posicao_original_sprite)
-	
-	print("Posição durante ataque: ", $Pivo/AnimatedSprite2D.position)
-	
-	# Aguarda a duração do ataque
-	await sprite_personagem.animation_finished
-	sprite_efeito.visible = false
 
-	# Desativa a hitbox
+	# Consome energia adicional, caso essa seja sua intenção original
+	usar_energia(10)
+
+	# Aguarda o término da animação
+	await sprite_personagem.animation_finished
+
+	# Garante que a hitbox esteja desativada
 	colisao_atq_especial3.set_deferred("disabled", true)
 
+	# Esconde o efeito
+	sprite_efeito.visible = false
+
+	# Restaura a posição e animação
 	$Pivo/AnimatedSprite2D.position = posicao_original_sprite
-	$Pivo/AnimatedSprite2D.play("default")
-	print("Posição após ataque: ", $Pivo/AnimatedSprite2D.position)
+	sprite_personagem.play("default")
+
 	print("Ataque especial 3 finalizado")
-	
+
 	gerenciador_estado.mudar_estado(
-	GerenciadorEstado.Tipo.LIVRE)
+		GerenciadorEstado.Tipo.LIVRE
+	)
+
 
 #Funcao do quarto ataque do kaiju (Esquerda)	
 func ataque_especial_4() -> void:
@@ -339,9 +346,49 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if ($Pivo/AnimatedSprite2D.animation == "atk_neutro"):
-		if ($Pivo/AnimatedSprite2D.frame == 2 && !som_arranhao_tocado):
+
+	# ATAQUE NEUTRO
+	if (sprite_personagem.animation == "atk_neutro"):
+
+		if (sprite_personagem.frame == 3 && !som_arranhao_tocado):
 			$Som_atq_neutro.play()
 			som_arranhao_tocado = true
-	if (sprite_personagem.animation == "atk_especial_3"):
+
+		colisao_atq_neutro.set_deferred(
+			"disabled",
+			sprite_personagem.frame != 4
+		)
+
+	# ATAQUE ESPECIAL 1
+	elif (sprite_personagem.animation == "atk_especial_1"):
+
+		colisao_atq_especial1.set_deferred(
+			"disabled",
+			sprite_personagem.frame != 3
+		)
+
+	# ATAQUE ESPECIAL 2
+	elif (sprite_personagem.animation == "atk_especial_2"):
+
+		colisao_atq_especial2.set_deferred(
+			"disabled",
+			sprite_personagem.frame != 3
+		)
+
+	# ATAQUE ESPECIAL 3
+	elif (sprite_personagem.animation == "atk_especial_3"):
+
+		colisao_atq_especial3.set_deferred(
+			"disabled",
+			sprite_personagem.frame != 4
+		)
+
 		sprite_efeito.visible = (sprite_personagem.frame >= 2)
+
+	# ATAQUE ESPECIAL 4
+	elif (sprite_personagem.animation == "atk_especial_4"):
+
+		colisao_atq_especial4.set_deferred(
+			"disabled",
+			sprite_personagem.frame != 3
+		)
